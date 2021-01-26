@@ -1,6 +1,6 @@
 Welcome to the simple-php-templates wiki!
 
-**Goals: **
+# Goals
 
 * Provide dirt-simple PHP templates that are both powerful and lightweight
 * Support basic constructs such as if/else blocks, loops, language variables, events, and template includes
@@ -34,9 +34,9 @@ Blocks also encourage strange syntax for blocks without defaults. You must decla
 
 As a result, blocks can quickly become a messy solution to a simple problem, particularly when multiple blocks are used in a single parent layout. A future version will likely implement blocks, but for now, the focus is to design a robust template engine using the existing tools.  
 
-**Solution-Driven Tools in Place of Blocks**
+# Solution-Driven Tools in Place of Blocks
 
-1. **Template Backreferences**
+## 1. **Template Backreferences**
 
 Template backreferences are a powerful tool to solve basic template heirarchies. Namely, parent -> child structures where the child template stores page-specific content. Template backreferences are different than standard templates because they effectively serve as pointers. You may set a template variable as normal, and this variable contains the _name_ of another template. This variable allows one parent template to serve the content of _many_ child templates, depending on which page needs to be rendered. 
 
@@ -63,7 +63,7 @@ In the above example, you can see the magic in `[@template:@page_content` line. 
 
 This allows the memberlist (or any number of templates) to quickly inherit the page structure of the parent template simply by defining an extra template variable (in this case, "page_content") to contain the name of the child template. When rendering, the engine will substitute and render on-the-fly. 
 
-2. **Events/Listeners**
+## 2. Events/Listeners
 
 Listeners are highly powerful template hooks that allow dynamically defined functions to be executed at predefined sections within the templates. These are highly useful for sidebar blocks, menus, header links, or various other sections of templates where items must be added dynamically. 
 
@@ -82,7 +82,7 @@ As you can see in the above example, we've defined a _add_new_article_link_ func
 
 The advantage of listeners is in their flexibility. You may add none, or many events to any individual listener. They will be executed in the order they are set. 
 
-**Event/Listener arguments: **
+**Event/Listener arguments**
 
 Listeners can also accept arguments when setting the events. This may be useful if you need to use the same function for multiple events, but with different parameters to be run on each execution. We will use our menu links again example to demonstrate: 
 
@@ -109,7 +109,11 @@ Calling classes:
 
 Internally, the template engine uses _call_user_func()_ and _call_user_func_array()_. You may call object/class methods the same way that is described in the [PHP callback documentation](https://www.php.net/manual/en/function.call-user-func.php)
 
-**Loops: **
+# Other Constructs
+
+This template engine also includes various other constructs that are useful for constructing the HTML backbone of your website. This section demonstrates basic usage of if/else conditionals and loops. 
+
+**Loops**
 
 Loops are a fundamental feature of any template engine that allow the same HTML to be outputted many times within the same template. These are very useful for a number of applications. The official examples provide a very basic "member_list". Another example would be for posts: 
 
