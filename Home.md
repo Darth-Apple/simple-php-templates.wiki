@@ -98,9 +98,9 @@ MEMBERLIST_HTML
 
 There are two types of template variables in the above example. Notice the standard [@template:header] and [@template:footer] lines. These are basic, hard-coded template references that will always load the header and footer templates, respectively. 
 
-The template backreferences is where the inheritance magic happens. Notice the `[@template:@page_content` line. Here, it is loading a template based on the name contained in the @page_content variable. Unlike normal template tags (`[@template:header]` or `[@template:footer]`), this special backreference tag can load any number of different templates dynamically, depending on what the @page_content variable is set to (in this case, "memberlist.html").
+The template backreferences is where the inheritance magic happens. Notice the `[@template:@page_content]` line. Here, it is loading a template based on the name contained in the @page_content variable. Unlike normal template tags (`[@template:header]` or `[@template:footer]`), this special backreference tag can load any number of child templates. In this example, we are loading the memberlist.html template. 
 
-This allows the memberlist (or any number of templates) to quickly inherit the page structure of the parent template simply by defining an extra template variable (in this case, "page_content") to contain the name of the child template. When rendering, the engine will substitute and render on-the-fly. 
+Backreferences are powerful because they allow any number of child templates to determine the actual body/content of the page. You may inherit these directly from the main page_layout template, and the engine will always perform these substitutions on-the-fly. 
 
 ## 2. Events/Listeners
 
