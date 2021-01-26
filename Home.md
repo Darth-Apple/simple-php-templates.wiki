@@ -182,7 +182,33 @@ Unescaped variable: [$link]
 ```
 _As you can see, the above example demonstrates basic variables, along with arrays and unescaped variables_. Unescaped variables begin with a **$** symbol instead of an **@** symbol. Use with care, as unescaped variables **do not** sanitize HTML data before rendering! 
 
-This template engine also includes various other constructs that are useful for constructing the HTML backbone of your website. This section demonstrates basic usage of if/else conditionals and loops. 
+**Language Strings**
+
+This template engine has native support for built-in language strings. The lang strings must be within _languages/[locale]/[pack_name].lang.php
+
+* The locale is set when instantiating the engine. This determines which directory the engine will search for language strings. 
+* Each language "pack" must be loaded using load_lang(). You may load one, or many. 
+
+Example:
+ 
+```php
+PHP: 
+$templates = new template_engine("english"); 
+$templates->load_lang("core.php")
+$templates->render("page"); 
+
+languages/core.lang.php: 
+$l = array(); 
+$l['title'] = "Title";
+$l['app_name'] = "My test application"; 
+$l['logout'] = "Log out"; 
+
+page.html: 
+[@lang: title] - [@lang:app_name] <br />
+[@lang: logout]
+```
+
+Note: All language strings are unescaped! 
 
 **Loops**
 
