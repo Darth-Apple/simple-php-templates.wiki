@@ -11,6 +11,41 @@ Welcome to the simple-php-templates wiki!
 
 This engine is ideal for small, simple, or quick projects. It is designed to be flexible, powerful, and easy-to-use. Despite its very small footprint, it has been created specifically to have all of the features necessary to quickly get a project off the ground. 
 
+# Installation
+
+* Include the template_engine.php file in your project: 
+* Create a new instance of template_engine()
+* Create a templates/ directory
+* Create a templates/cache directory 
+* [Optional] Create a languages/english directory (or whichever locale you choose)
+
+```php
+require("template_engine.php");
+
+// Creates a new template engine, look for languages in languages/english
+$templates = new template_engine("english"); 
+
+// Render templates/page.html
+$templates->render("page"); 
+```
+**With Languages**
+
+* Create a new language file under languages/english/lang_file.lang.php
+* Inside of this lang file, create an array with language strings: `$l['string1'] = "value"; $l['string2'] = "another value";`
+* Initialize the template engine: 
+
+```php
+require("template_engine.php");
+
+// Creates a new template engine, look for languages in languages/english
+$templates = new template_engine("english"); 
+$templates->load_lang("lang_file");
+
+// Render templates/page.html
+$templates->render("page"); 
+```
+# FAQ & Documentation
+
 **Why not use Twig or Blade?**
 
 For larger projects (or those using Composer to manage dependencies), larger template engines may be ideal. These engines support features that are are very comprehensive for complex projects. However, these engines are also much larger. They require much more work to fully implement and have a significantly larger footprint to include. Additionally, syntax is more complex and more difficult to learn. 
