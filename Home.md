@@ -83,9 +83,9 @@ $templates->set("page_content", "memberlist");
 $templates->render("page_layout"); 
 
 PAGE_LAYOUT.HTML:
-[@header]
+[@template:header]
 [@template:@page_content]
-[@footer] 
+[@template:footer] 
 
 MEMBERLIST_HTML
 <h2>Memberlist</h2>
@@ -96,7 +96,9 @@ MEMBERLIST_HTML
 </div>
 ```
 
-In the above example, you can see the magic in `[@template:@page_content` line. Here, it is loading a template by the name of @page_content. Unlike normal template tags (`[@header]` or `[@footer]`), this special backreference tags loads the template name from a _variable_. Whatever @page_content is set to (in this case, "memberlist.html") will be the template that is rendered. 
+There are two types of template variables in the above example. Notice the standard [@template:header] and [@template:footer] lines. These are basic, hard-coded template references that will always load the header and footer templates, respectively. 
+
+The template backreferences is where the inheritance magic happens. Notice the `[@template:@page_content` line. Here, it is loading a template based on the name contained in the @page_content variable. Unlike normal template tags (`[@template:header]` or `[@template:footer]`), this special backreference tag can load any number of different templates dynamically, depending on what the @page_content variable is set to (in this case, "memberlist.html").
 
 This allows the memberlist (or any number of templates) to quickly inherit the page structure of the parent template simply by defining an extra template variable (in this case, "page_content") to contain the name of the child template. When rendering, the engine will substitute and render on-the-fly. 
 
