@@ -188,13 +188,14 @@ This template engine has native support for built-in language strings. The lang 
 
 * The locale is set when instantiating the engine. This determines which directory the engine will search for language strings. 
 * Each language "pack" must be loaded using load_lang(). You may load one, or many. 
+* Lang string format: [@lang: string_name]
 
 Example:
  
 ```php
 PHP: 
 $templates = new template_engine("english"); 
-$templates->load_lang("core.php")
+$templates->load_lang("core");
 $templates->render("page"); 
 
 languages/core.lang.php: 
