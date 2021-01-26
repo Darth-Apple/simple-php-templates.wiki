@@ -141,16 +141,46 @@ In this case, we've used the same function to process all of our header links. W
 _Arrays must be used to pass multiple arguments. However, if you are only setting one argument, you may simply pass a string or integer value instead._
 
 Single argument syntax: 
-`$templates->add_event([listener_name], [function_to_execute], [argument]); `
+```php
+$templates->add_event([listener_name], [function_to_execute], [argument]); 
+```
 
 Multiple arguments: 
-`$templates->add_event([listener_name], [function_to_execute], array([argument_1], [argument_2], ...);`
+```php
+$templates->add_event([listener_name], [function_to_execute], array([argument_1], [argument_2], ...);
+```
 
 Calling classes: 
 
 Internally, the template engine uses _call_user_func()_ and _call_user_func_array()_. You may call object/class methods the same way that is described in the [PHP callback documentation](https://www.php.net/manual/en/function.call-user-func.php)
 
 # Other Constructs
+
+**Template Variables**
+
+Template variables are basic strings that are substituted when the template engine parses/renders a template. Basic varables: 
+
+```php
+PHP: 
+$templates->set("title", "Testing Template Engine"); 
+
+$capitals = array(
+   "indiana" => "Indianapolis", 
+   "texas" => "Austin"
+); 
+
+$templates->set("link", "<a href='http://google.com'>Google.com</a>"); 
+$templates->set("capitals", $capitals); 
+$templates->render("page"); 
+
+HTML (page.html):
+
+[@title] <br /> 
+Capital of Indiana: [@capitals:indiana]<br />
+Capital of Texas: [@capitals: texas]<br />
+Unescaped variable: [$link] 
+```
+_As you can see, the above example demonstrates basic variables, along with arrays and unescaped variables_. Unescaped variables begin with a **$** symbol instead of an **@** symbol. Use with care, as unescaped variables **do not** sanitize HTML data before rendering! 
 
 This template engine also includes various other constructs that are useful for constructing the HTML backbone of your website. This section demonstrates basic usage of if/else conditionals and loops. 
 
@@ -193,7 +223,7 @@ The above example will loop through each row in $posts, and will generate the HT
 
 Template conditionals are converted to raw PHP, and support rich expressions. All variables must be set as normal template variables: 
 
-```
+```php
 PHP: 
 $templates->set("true", true); 
 $templates->set("false", false); 
