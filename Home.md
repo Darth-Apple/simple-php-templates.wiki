@@ -42,7 +42,8 @@ Template backreferences are a powerful tool to solve basic template heirarchies.
 
 Example:
 
-```PHP: 
+```php
+PHP: 
 $templates->set("page_content", "memberlist"); 
 $templates->render("page_layout"); 
 
@@ -57,7 +58,8 @@ MEMBERLIST_HTML
 <div class='member'>John</div>
 <div class='member'>Sally</div>
 ...
-</div>```
+</div>
+```
 
 In the above example, you can see the magic in `[@template:@page_content` line. Here, it is loading a template by the name of @page_content. Unlike normal template tags (`[@header]` or `[@footer]`), this special backreference tags loads the template name from a _variable_. Whatever @page_content is set to (in this case, "memberlist.html") will be the template that is rendered. 
 
@@ -73,10 +75,12 @@ These "listeners" must first be added to your template:
 
 Then, in your PHP, add an event to "hook" into the listener: 
 
-```$templates->add_event("header_link", "add_new_article_link");
+```php
+$templates->add_event("header_link", "add_new_article_link");
 function add_new_article_link() {
     return "<a href='index.php?action=new_article'>New Article</a>";
-}```
+}
+```
 
 As you can see in the above example, we've defined a _add_new_article_link_ function that returns the HTML link to be added into the header. We've also added the event using $templates->add_event(), and have bound it directly to the "header_link" listener. As soon as the template engine sees the `[@listen:header_links]` tag, it will execute all events that have been bound to this listener. In this case, it will add your header link. 
 
@@ -86,13 +90,15 @@ The advantage of listeners is in their flexibility. You may add none, or many ev
 
 Listeners can also accept arguments when setting the events. This may be useful if you need to use the same function for multiple events, but with different parameters to be run on each execution. We will use our menu links again example to demonstrate: 
 
-```$templates->add_event("header_link", "add_new_article_link", array("New Article", "index.php?action=new_article"));
+```php
+$templates->add_event("header_link", "add_new_article_link", array("New Article", "index.php?action=new_article"));
 $templates->add_event("header_link", "add_new_article_link", array("Unread Posts", "index.php?action=unread"));
 $templates->add_event("header_link", "add_new_article_link", array("Log out", "index.php?action=logout"));
 
 function add_new_article_link($text, $link) {
     return "<a href='$link'>$text</a>";
-}```
+}
+```
 
 
 In this case, we've used the same function to process all of our header links. We have passed an array of arguments as the third argument of the add_event method. All arguments present in this array will be passed to the function we have designated for the event (in this case, _add_new_article_link()_)
@@ -117,7 +123,7 @@ This template engine also includes various other constructs that are useful for 
 
 Loops are a fundamental feature of any template engine that allow the same HTML to be outputted many times within the same template. These are very useful for a number of applications. The official examples provide a very basic "member_list". Another example would be for posts: 
 
-```
+```php
 TEMPLATE: postlist.html: 
 
 [@header]
