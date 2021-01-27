@@ -284,3 +284,15 @@ PAGE.HTML:
 ```
 
 _You may also use [@elseif: expr] instead of [@elif: expr]_ (deprecated syntax)
+
+# About
+
+* License: GNU LGPL, Version 3. 
+* Version: Beta 2
+
+## Known limitations & Bugs: 
+
+* Dashes or spaces are not yet supported inside of bindings/variables
+* No verbose (descriptive) output on highly malformed templates
+* (bug) If attempting to access an array variable that is unset, a warning may display 
+* (Future) Only one-dimensional dictionary-style arrays are currently supported
