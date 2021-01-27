@@ -48,7 +48,7 @@ $templates->render("page");
 
 **Why not use Twig or Blade?**
 
-For larger projects (or those using Composer to manage dependencies), larger template engines may be ideal. These engines support features that are are very comprehensive for complex projects. However, these engines are also much larger. They require much more work to fully implement and have a significantly larger footprint to include. Additionally, syntax is more complex and more difficult to learn. 
+For larger projects (or those using Composer to manage dependencies), larger template engines may be ideal. These engines support features that are are very comprehensive for complex projects. However, these engines are also much heavier. They require much more work to fully implement and have a significantly larger footprint to include. Additionally, syntax is more complex and more difficult to learn. 
 
 This engine is intended for projects that would otherwise avoid using template engines due to footprint or size requirements. Because this engine fits entirely within a single file in under 10KB, it is very easy to install and to include. It contains all of the features necessary for simple projects and is capable of adding useful functionality to your HTML templates. 
 
