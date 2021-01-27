@@ -93,6 +93,23 @@ This is a very simple conversion that allows substitutions at near-native speed.
 
 $this->get_var checks if the variable exists before returning it. This prevents unwanted PHP notices on unset variables. 
 
+**Template Substitutions (Includes)**
+
+Basic template includes are one of the fundamental building blocks of any functional template engine. They allow headers, sidebars, footers, and various other sections to exist in their own templates. You may include them with a simple [@template:header] or [@template:name] tag. 
+
+These are internally converted to simple PHP render() statements. 
+
+```php
+template contents....
+<?php echo $this->render("header", true); ?>
+```
+
+Back references are compiled similarly. Instead of hardcoding the template name, it fetches the result from $this->bindings. Backreferences are denoted with [@template:@var_name] tags. @var_name contains the name of the template that is to be rendered, and can be set like any normal template variable. 
+
+```php
+<?php echo $this->render(preg_replace("/[^a-zA-Z0-9]/","",$this->bindings['var_name']),true); ?>
+```
+
 ## Template Cache
 
 Compilation is an expensive step. It must be performed on each "cold boot" load of a template or page, and templates cannot be rendered without first compiling. Although this slows page loads, this penalty only applies to the first page load. This engine automatically saves the results of the compilation step into the templates/cache folder. As a result, subsequent template loads can be parsed at native-speed with very little performance overhead. 
