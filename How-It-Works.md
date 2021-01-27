@@ -2,7 +2,7 @@
 
 This engine provides one of the smallest template frameworks ever made! 
 
-Furthermore, this engine provides all of the common constructs that have become familiar with larger template engines. These include blocks/inheritance, template variables, dedicated lang strings/locale management, events/listeners, if/else blocks, foreach loops, autoescaping, and template nesting. 
+This engine provides all of the common constructs that have become familiar with larger template engines. These include blocks/inheritance, template variables, dedicated lang strings/locale management, events/listeners, if/else blocks, foreach loops, autoescaping, and template nesting. It is fully featured, capable of serving as the backbone for complete applications. 
 
 This engine was built on top of the PHP language to extend some of the features that the PHP language already offers out of the box. The goal was to provide useful features with simple, clean, and easy-to-use syntax. The result is a powerful and lightweight template engine, currently with a footprint of under 10KB. 
 
@@ -18,7 +18,7 @@ The compiler uses recursive regular expression callbacks. Regular expressions ar
 
 Regular expressions are normally unsuitable for parsing XML-style syntax trees. This is because a pure "regular language" lacks the features required to parse complex, nested open/close blocks. However, this was made possible within PHP due to its powerful, native PCRE regex engine. PCRE includes recursive callbacks and negative lookaheads, which were special features that were necessary to parse complex, nested syntax trees properly. (Other languages, such as Python, lack some of these features, which would have made our implementation much more challenging). 
 
-Recursive regex callbacks allowed this engine to greatly reduce its footprint and size, resulting in significant savings as opposed to an alternative tokenizer-based approach. Despite its benefits, regex does have some disadvantages, most notably the lack of verbose output for severely malformed template tags.   
+Recursive regex callbacks allowed this engine to greatly reduce its footprint and size, resulting in significant savings as opposed to an alternative tokenizer-based approach. Despite its benefits, regex does have some disadvantages, most notably the lack of verbose output for severely malformed template tags. 
 
 **Handling multiple tags use the same syntax**
 
@@ -31,7 +31,7 @@ This engine re-uses basic syntax in order for easy readability and use. As such,
 * [@yield:value] is a block/inheritance control statement
 * [@block:value] CONTENT [/block] is a block container
 * [@array:value] is a normal variable
-* [@lang:value is a normal language string
+* [@lang:value] is a normal language string
 
 On the surface, all of these use the same syntax. The compiler can parse these separately by parsing the _most specific_ tags first. Special @yield, @block, @lang, @extend, and @else tags are parsed _before_ more generic array variables and similar tags. This interal order-of-operations ensures that the syntax does not clash at the compiler level. 
 
