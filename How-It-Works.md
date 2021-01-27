@@ -2,9 +2,9 @@
 
 This engine provides one of the smallest template frameworks ever made! 
 
-This was possible partially because PHP is a Template engine internally (albeit with non-trivial syntax). The low-level features of PHP allow for simple intermingling between HTML and PHP already. PHP additionally provides shorthand alternatives for **if** and **foreach** loops, among rich expressions and other constructs. This engine builds on top of these existing features and adds additional functionality, allowing a compact, lightweight, and powerful engine in a small footprint. 
+Furthermore, this engine provides all of the common constructs that have become familiar with larger template engines. These include blocks/inheritance, template variables, dedicated lang strings/locale management, events/listeners, if/else blocks, foreach loops, autoescaping, and template nesting. 
 
-This results in fast, lightweight, and simple templates. Currently, the entire footprint is under 10KB. 
+This engine was built on top of the PHP language to extend some of the features that the PHP language already offers out of the box. The goal was to provide useful features with simple, clean, and easy-to-use syntax. The result is a powerful and lightweight template engine, currently with a footprint of under 10KB. 
 
 ## How it works: 
 
@@ -14,13 +14,13 @@ Compiled templates are then cached. On the next page load, they will be retrieve
 
 ### Writing the compiler 
 
-The compiler uses recursive regular expression callbacks. Regular expressions are extremely powerful pattern matchers that can match and replace very complex strings. These patterns correspond to specific template tags, which are replaced with their PHP equivalents on-the-fly. 
+The compiler uses recursive regular expression callbacks. Regular expressions are extremely powerful pattern matchers that can match and replace very complex strings and replace them with specific patterns. In our case, these patterns correspond to specific template tags, which are replaced with their PHP equivalents on-the-fly. 
 
-Regular expressions are normally unsuitable for parsing XML-style syntax trees. This is because a pure "regular language" lacks the features required to parse complex, nested open/close blocks. PHP's PCRE engine is a very powerful regex engine that includes the recursive callback functions, along with _negative lookahead_ functions required in order to properly match template tags. 
+Regular expressions are normally unsuitable for parsing XML-style syntax trees. This is because a pure "regular language" lacks the features required to parse complex, nested open/close blocks. However, this was made possible within PHP due to its powerful, native PCRE regex engine. This engine includes recursive callbacks and negative lookaheads, which were special features that were necessary to parse complex, nested syntax trees properly. (Other languages, such as Python, lack some of these features, which would have made our implementation much more challenging). 
 
-This allows regex to fully support advanced syntax trees and nested if/else blocks or loops, significantly reducing the footprint and code requirements of the compiler. This is possible thanks to PHP's PCRE, which is not present on many other languages (such as Python). 
+Recursive regex callbacks allowed this engine to greatly reduce its footprint and size, resulting in significant savings as opposed to an alternative tokenizer-based approach. Despite its many benefits, regex does have some disadvantages, most notably the lack of verbose output for severely malformed template tags.   
 
-**Multiple tags use the same syntax**
+**Handling multiple tags use the same syntax**
 
 This engine re-uses basic syntax in order for easy readability and use. As such, there are several tags that look similar. For example: 
 
@@ -88,6 +88,8 @@ These constructs are all compiled separately into vanilla PHP to allow fast eval
 When approaching blocks and extensions, the engine first looks for the [@extend:parent_name] tag within the child template. This tells the engine whether to parse other constructs. Additional overhead is generated in the child template for any extensions due to extra logic that must be implemented to denote block boundaries. This step is ommitted in non-inheriting templates to save space and processing time in the cached template. 
 
 Block boundaries are somewhat more complex in their implementation, but are essentially special _if statements_ that enclose all template content. Any data that is NOT in a block is enclosed in a **__main__** if statement, and only executes if it is _not being called from a parent template._ Blocks, on the other hand, are enclosed in special if statements that only execute if the parent template passes a specific argument to match the block. 
+
+### Rendering a compiled block/inheritance template
 
 The render function always calls the child template first. In other words, if you have a page called "memberlist" that extends "two-column-layout", you will call $templates->render("memberlist"), and the engine will automatically insert it into "two-column-layout"
 
