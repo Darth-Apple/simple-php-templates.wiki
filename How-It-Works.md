@@ -46,7 +46,7 @@ When error suppression is off, variables are parsed as follows:
 
 This would generate a PHP notice if the binding is unset. When warning suppression is _enabled_, this statement is converted to: 
 
-```
+```php
 <?php echo htmlspecialchars($this->get_var('variable', 'bindings')); ?>
 ```
 
@@ -95,9 +95,45 @@ The render then loads the compiled PHP file, which begins with the compiled [@ex
 
 The parent template then renders as normal. It looks for [@yield:name] blocks to denote locations for block content. If a [@yield:block_name] block is found, it _jumps back to the child template_, calls the render() function again, and gives it a special _$tpl_block_ parameter that denotes _which block_ should be executed. 
 
-So the execution is returned back to the child template where it began, but this time, the render function was called with different parameters. The _child render_ then returns _only the denoted block_, which is sent back to the parent template and echoed into the output stream at the denoted [@yield] block. The render then continues as normal in the parent template, and any subsequent @yield blocks are sent back to the child template to render other blocks. 
+In other words, execution is returned back to the child template where it began, but this time, the render function was called with different parameters. The _child render_ returns _only the denoted block_, which is sent back to the parent template and echoed into the output stream. The render then continues as normal in the parent template, and any subsequent @yield blocks are sent back to the child template to render other blocks. 
 
-Any content that is NOT within a block in the CHILD template _will not be executed_. 
+* Any content that is NOT within a block in the CHILD template _will not be executed_. 
+* Some template engines allow for default/placeholder content in parent template blocks. This engine omits this functionality for simplicity. 
+
+## How Events Work
+
+Events are highly powerful template hooks that can execute functions at predefined locations of your choosing. To create a new listener, add the following into one of your templates: 
+
+```php
+TEMPLATE: 
+[@listen:menu_links]
+
+PHP: 
+$templates->add_event("menu_links", "add_menu_link"); 
+
+function add_menu_link() {
+    return "<a href='#'>my menu link</a>";
+}
+```
+
+Arguments can also be passed, if desired
+
+```php
+$args = array("index.php", "my menu link"); 
+$templates->add_event("menu_links", "add_menu_link"); 
+
+function add_menu_link($link, $text) {
+    return "<a href='$link'>$text</a>";
+}
+```
+
+Events are kept within a special $events variable in the template object. Each listener has a top-level key in the events array. 
+
+$events['menu_links'] = array(event1, event2, ...); 
+
+This array contains the names of all functions/events that have been added to this listener. These events also contain any arguments (if present) that have been added. 
+
+When the [@listen:name] tag is encountered in the template, it unpacks the list of events that correspond to this listener, and executes the function denoted by each event. Any output that is **returned** within the event function is sent back to the template engine and inserted into the template. 
 
 
 
