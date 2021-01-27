@@ -9,7 +9,7 @@ This engine is in beta status. As such, syntax may adjust or change slightly bet
 * Support dashes in tags, strip malformed input thoroughly. 
 * Support JS/CSS escaping. 
 * [maybe] Support appending to an existing variable
-* [In progress] Support blocks/yields
+* [Done] Support blocks/yields
 
 ## Version 2 and Beyond (Long Term) 
 
