@@ -1,0 +1,101 @@
+# Extremely Lightweight Templates
+
+This engine provides one of the smallest template frameworks ever made! 
+
+This was possible partially because PHP is a Template engine internally (albeit with non-trivial syntax). The low-level features of PHP allow for simple intermingling between HTML and PHP already. PHP additionally provides shorthand alternatives for **if** and **foreach** loops, along with a few other constructs. This engine builds on top of existing features in the PHP language and adds additional functionality, allowing a compact, lightweight, and powerful engine in a small footprint. 
+
+This results in fast, lightweight, and simple templates. Currently, the entire footprint is under 10KB. 
+
+## How the compiler works: 
+
+The compiler uses recursive regular expression callbacks. Regular expressions are extremely powerful pattern matchers that can match and replace very complex strings. These patterns correspond to specific template tags, which are replaced with their PHP equivalents on-the-fly. 
+
+Regular expressions are normally unsuitable for parsing XML-style syntax trees. This is because a pure "regular language" lacks the features required to parse complex, nested open/close blocks. PHP's PCRE engine is a very powerful regex engine that includes the recursive callback functions, along with _negative lookahead_ functions required in order to properly match template tags. 
+
+**Multiple tags use the same syntax**
+
+This engine re-uses basic syntax in order for easy readability and use. As such, there are several tags that look similar. For example: 
+
+* [@value] is a variable
+* [@else] is a CONTROL statement
+
+* [@extend:value] is a template extension control statement
+* [@yield:value] is a block/inheritance control statement
+* [@block:value] CONTENT [/block] is a block container
+* [@array:value] is a normal variable
+* [@lang:value is a normal language string
+
+On the surface, all of these use the same syntax. The compiler can parse these separately by parsing the _most specific_ tags first. Special @yield, @block, @lang, @extend, and @else tags are parsed _before_ more generic array variables and similar tags. This interal order-of-operations ensures that the syntax does not clash at the compiler level. 
+
+**Suppressing warnings on unset variables**
+
+This engine features a setting for hiding most PHP notices or warnings on unset variables. It is recommended to leave this enabled on production systems. However, disabling this setting may be useful in development environments. 
+
+When error suppression is off, variables are parsed as follows: 
+```php
+<?php echo htmlspecialchars($this->bindings['variable_name']); ?>
+```
+
+This would generate a PHP notice if the binding is unset. When warning suppression is _enabled_, this statement is converted to: 
+
+```
+<?php echo htmlspecialchars($this->get_var('variable', 'bindings')); ?>
+```
+
+$this->get_var checks if the variable exists before returning it. This prevents unwanted PHP notices on unset variables. This functionality is enabled by default unless it is specifically disabled. 
+
+## Template Cache
+
+Compilation is an expensive step. It must be performed on each "cold boot" load of a template or page, and templates cannot be rendered without first compiling. Although this slows page loads, this penalty only applies to the first page load. This engine automatically saves the results of the compilation step into the templates/cache folder. As a result, subsequent template loads can be parsed at native-speed with very little performance overhead. 
+
+Caches are ALWAYS up-to-date. If the engine detects any modifications to the host file, it will automatically re-cache the template. No further action is necessary. 
+
+**Does it ever make sense to disable the cache?**
+
+Because the cache step occurs in the background and greatly reduces overhead, it is recommended to leave the cache enabled. Additionally, the cache files will always be up to date. Even on development systems, the cache is reliable and is unlikely to cause issues. 
+
+## What is the difference between Parse() and Render()
+
+* Parse() RETURNS the results of the template parsing process. 
+* Render() echos the FINAL result out to the browser. 
+
+Use **render()** if you are rendering the final page and are ready to send the output to the user. Use parse() if you are attempting to process intermediate templates before the final output of the page. 
+
+_Note that in most cases, parse() is unecessary_. You can use [@template:template_name] directly within any template to immediately load it and parse it at predefined locations of your choosing. Parsing templates may be useful for some instances, but these templates will generally need to be set into normal variables afterwards in order to be rendered. This functionality is largely replaced by [@template:name] and [@template:@pointer] tags. 
+
+**What is parse_raw()**
+
+If your template is _not stored within a file_, parse_raw() will allow the _contents_ of the template to be passed instead of its file name. This may be useful for certain cases where a template is preprocessed and modified, or for situations when it is generated entirely on-the-fly. Note that parse_raw() does not cache results, so the compilation step will have to be performed on each render. 
+
+## How does the inheritance/block system work? 
+
+Blocks were somewhat complex to implement due to the recursive nature of the render() function. Internally, the compiler must look for three constructs: 
+
+* [@extend:parent_template] tag - tells the engine which template we are inheriting from
+* [@block:name] and corresponding [/block] tags
+* [@yield:name] tags - tells the engine where to insert blocks in the parent template. 
+
+These constructs are all compiled separately into vanilla PHP to allow fast evaluation. 
+
+When approaching blocks and extensions, the engine first looks for the [@extend:parent_name] tag within the child template. This tells the engine whether to parse other constructs. Additional overhead is generated in the child template for any extensions due to extra logic that must be implemented to denote block boundaries. This step is ommitted in non-inheriting templates to save space and processing time in the cached template. 
+
+Block boundaries are somewhat more complex in their implementation, but are essentially special _if statements_ that enclose all template content. Any data that is NOT in a block is enclosed in a **__main__** if statement, and only executes if it is _not being called from a parent template._ Blocks, on the other hand, are enclosed in special if statements that only execute if the parent template passes a specific argument to match the block. 
+
+The render function always calls the child template first. In other words, if you have a page called "memberlist" that extends "two-column-layout", you will call $templates->render("memberlist"), and the engine will automatically insert it into "two-column-layout"
+
+The render then loads the compiled PHP file, which begins with the compiled [@extend] tag. When this tag is encountered, the engine actually jumps into a recursive mode and calls the parent template that is denoted. The _child_ passes its own template name before passing execution off to the parent. This allows the parent function to "know" which template contains the corresponding blocks, and will look for this child template when filling its own [@yield] blocks. 
+
+The parent template then renders as normal. It looks for [@yield:name] blocks to denote locations for block content. If a [@yield:block_name] block is found, it _jumps back to the child template_, calls the render() function again, and gives it a special _$tpl_block_ parameter that denotes _which block_ should be executed. 
+
+So the execution is returned back to the child template where it began, but this time, the render function was called with different parameters. The _child render_ then returns _only the denoted block_, which is sent back to the parent template and echoed into the output stream at the denoted [@yield] block. The render then continues as normal in the parent template, and any subsequent @yield blocks are sent back to the child template to render other blocks. 
+
+Any content that is NOT within a block in the CHILD template _will not be executed_. 
+
+
+
+ 
+
+
+
+
+
