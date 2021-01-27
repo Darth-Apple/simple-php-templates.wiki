@@ -18,15 +18,13 @@ The basic process is as follows:
 * If so, execute the cached file and return contents to browser or caller (if template is being rendered inside another template)
 2. If the template is not compiled, we pass it to the built-in compiler and generate the executable template. 
 * Converts all expressions, if/else blocks, and other executable syntax to native PHP syntax. 
-* Converts all variables to reference the scope/interface provided by the executing template engine. 
-* Convert template includes ([@template:template_name]) to render() statements to parse nested templates in-place. 
+* Converts all variables and language strings to reference the local scope/interface provided by the template engine.  
+* Convert template includes ([@template:template_name]) to PHP $this->render() statements to parse nested templates in-place. 
 * Create template structure (or "backbone") used for blocks and yields (for template inheritance/extended templates). 
-* Performs automatic escaping and warning suppression for variables within templates. 
+* Search for all local bindings. Encapsulate these in warning suppression methods (gracefully handle unset template variables)
+* Remove whitespace and comments. 
 * Hooks listeners to the call_events() method provided by the template engine interface. 
-3. The engine then executes the compiled output and returns the result to the browser (or calling template/function). 
-* The compiled result is saved for future use. 
-
-The first page load will be slower than subsequent loads. Once the templates have been cached, rendering takes place at near-native speeds! 
+3. The compiled output will then be executed and rendered to the calling function or to the browser. The cache is saved for future use. 
 
 ### Writing the compiler 
 
