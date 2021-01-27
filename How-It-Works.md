@@ -135,7 +135,7 @@ If your template is _not stored within a file_, parse_raw() will allow the _cont
 
 **Handling output buffering**
 
-Ordinarily, results are echoed directly to the browser as the templates are parsed. There are situations where we might need to echo the results at nonstandard locations or at a different time. In such instances, the parse() function can call the render using "silent mode", which creates a PHP output buffer using ob_start() and ob_get_clean() functions. This fetches all echoed statements and flushes them to a variable rather than outputting to the browser. 
+Ordinarily, results are echoed directly to the browser as the templates are parsed. There are situations where we might need to echo the results at nonstandard locations or at a different time. To handle this, we render with "silent mode," which creates a PHP output buffer using ob_start() and ob_get_clean() functions. This fetches all echoed statements and flushes them to a variable rather than outputting to the browser. These are used internally for most template substitutions, along with the parse_raw() and parse() functions.  
 
 ## How does the inheritance/block system work? 
 
@@ -147,7 +147,7 @@ Blocks were somewhat complex to implement due to the recursive nature of the ren
 
 These constructs are all compiled separately into vanilla PHP to allow fast evaluation. 
 
-When approaching blocks and extensions, the engine first looks for the [@extend:parent_name] tag within the child template. This is compiled to a special $this->render() statement with special parameters, which enables the engine to load the parent template on-the-fly. The engine must also enclose all _block boundaries_, which allow blocks to be selectively executed as needed by the parent template. Because of slight additional overhead, block boundaries are ONLY compiled if the template is an extended template. If this [@extend:name] tag is missing, all other block tags are ignored. 
+When approaching blocks and extensions, the engine first looks for the [@extend:parent_name] tag within the child template. This is compiled to a special $this->render() statement with special parameters, which enables the engine to load the parent template on-the-fly. The engine must also enclose all _block boundaries_, which allow blocks to be selectively executed as needed by the parent template. Because of slight additional overhead, block boundaries are ONLY compiled if the template is an extended template. 
 
 Block boundaries are somewhat more complex in their implementation, but are essentially special _if statements_ that enclose all template content. Any data that is NOT in a block is enclosed in a **__main__** if statement, and only executes if it is _not being called from a parent template._ Blocks, on the other hand, are enclosed in special if statements that only execute if the parent template passes a specific argument to match the block. 
 
