@@ -18,6 +18,8 @@ The compiler uses recursive regular expression callbacks. Regular expressions ar
 
 Regular expressions are normally unsuitable for parsing XML-style syntax trees. This is because a pure "regular language" lacks the features required to parse complex, nested open/close blocks. PHP's PCRE engine is a very powerful regex engine that includes the recursive callback functions, along with _negative lookahead_ functions required in order to properly match template tags. 
 
+This allows regex to fully support advanced syntax trees and nested if/else blocks or loops, significantly reducing the footprint and code requirements of the compiler. This is possible thanks to PHP's PCRE, which is not present on many other languages (such as Python). 
+
 **Multiple tags use the same syntax**
 
 This engine re-uses basic syntax in order for easy readability and use. As such, there are several tags that look similar. For example: 
