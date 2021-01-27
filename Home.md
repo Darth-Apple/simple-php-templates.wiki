@@ -92,8 +92,8 @@ Blocks are extremely powerful, but also somewhat complex. This template engine o
 
 ## 1. **Template Backreferences**
 
-Template backreferences are a powerful tool to solve basic template heirarchies. Namely, parent -> child structures where the child template stores page-specific content. Template backreferences are different than standard templates because they effectively serve as pointers. You may set a template variable as normal, and this variable contains the _name_ of another template. This variable allows one parent template to serve the content of _many_ child templates, depending on which page needs to be rendered. 
 
+Template backreferences are similar to standard template includes, but they reference pointers rather than hard-coded templates. These can be a simpler solution as an alternative/replacement to traditional blocks, particularly in situations where templates follow a basic parent -> child format (if the child contains the "body" of the template). 
 Example:
 
 ```php
@@ -115,11 +115,9 @@ MEMBERLIST_HTML
 </div>
 ```
 
-There are two types of template variables in the above example. Notice the standard [@template:header] and [@template:footer] lines. These are basic, hard-coded template references that will always load the header and footer templates, respectively. 
+Standard variables are denoted as [@template:header] and [@template:footer] in the template above. These are basic, hard-coded template references that will always load the header and footer templates, respectively. 
 
-The template backreferences is where the inheritance magic happens. Notice the `[@template:@page_content]` line. Here, it is loading a template based on the name contained in the @page_content variable. Unlike normal template tags (`[@template:header]` or `[@template:footer]`), this special backreference tag can load any number of child templates. In this example, we are loading the memberlist.html template. 
-
-Backreferences are powerful because they allow any number of child templates to determine the actual body/content of the page. You may inherit these directly from the main page_layout template, and the engine will always perform these substitutions on-the-fly. 
+The backreference tag is present with the `[@template:@page_content]` line. Here, it is loading a template based on the name contained in the @page_content variable. Unlike normal template tags (`[@template:header]` or `[@template:footer]`), this special backreference tag can load any number of child templates. In this example, we are loading the memberlist.html template, but any template could have been chosen. 
 
 ## 2. Events/Listeners
 
