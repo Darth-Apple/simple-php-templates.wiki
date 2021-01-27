@@ -2,15 +2,31 @@
 
 This engine provides one of the smallest template frameworks ever made! 
 
-This engine provides all of the common constructs that have become familiar with larger template engines. These include blocks/inheritance, template variables, dedicated lang strings/locale management, events/listeners, if/else blocks, foreach loops, autoescaping, and template nesting. It is fully featured, capable of serving as the backbone for complete applications. 
+The essential constructs of larger template engines are all included available. These include blocks/inheritance, template variables, dedicated lang strings/locale management, events/listeners, if/else blocks, foreach loops, autoescaping, and template nesting. It is fully featured, capable of serving as the backbone for complete applications. 
 
-This engine was built on top of the PHP language to extend some of the features that the PHP language already offers out of the box. The goal was to provide useful features with simple, clean, and easy-to-use syntax. The result is a powerful and lightweight template engine, currently with a footprint of under 10KB. 
+This engine was made possible because it was built directly on top of the PHP language, extending various features already present in the core PHP language. The goal was to provide useful features with simple, clean, and easy-to-use syntax. The result is a powerful and lightweight template engine, currently with a footprint of under 10KB. 
 
 ## How it works: 
 
-This engine compiles all templates to vanilla PHP to take advantage of the robust expression features that already exist within the PHP language. Constructs such as IF/else statements and foreach loops translate to relatively simple PHP syntax. Other features (such as events or blocks/yields) take advantage of special functions that exist within the template engine to provide additional functionality. 
+The backbone of this template engine is its built-in compiler. All templates are fully compiled to raw PHP for near-native performance, and are cached for future use. As a result, no interpretive layer is required, greatly reducing overhead while rendering templates. 
 
-Compiled templates are then cached. On the next page load, they will be retrieved from the cache rather than being recompiled, enabling near-native performance with very little overhead. 
+Most expressions can be compiled to relatively simple PHP syntax (loops and if/else statements, for example). Variables are converted to reference a special scope provided by the template engine. Other constructs, such as blocks/yields or listeners, are converted to more complex syntax that generates the hooks and necessary template structures to execute functions and sections selectively. 
+
+The basic process is as follows: 
+
+* Check if an up-to-date compiled PHP version has already been generated
+> If so, execute the cached file and return contents to browser or caller (if template is being rendered inside another template)
+* If the template is not compiled, we pass it to the built-in compiler and generate the executable template. 
+> Converts all expressions, if/else blocks, and other executable syntax to native PHP syntax. 
+> Converts all variables to reference the scope/interface provided by the executing template engine. 
+> Convert template includes ([@template:template_name]) to render() statements to parse nested templates in-place. 
+> Create template structure (or "backbone") used for blocks and yields (for template inheritance/extended templates). 
+> Performs automatic escaping and warning suppression for variables within templates. 
+> Hooks listeners to the call_events() method provided by the template engine interface. 
+* Executes the executable, compiled output. Return the result to the browser (or calling template/function). 
+> The compiled result is saved for future use. 
+
+The first page load will be slower than subsequent loads. Once the templates have been cached, rendering takes place at near-native speeds! 
 
 ### Writing the compiler 
 
