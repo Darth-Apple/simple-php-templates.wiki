@@ -10,7 +10,7 @@ If there are any needs for your own application or any improvements that you wou
 
 If you are a developer and would like to suggest a fix, feature, or improvement, feel free to submit your own pull requests to merge changes into the mainline branch! Feature suggestions and improvements are open, and all suggestions will be considered. 
 
-Note that one of the core principles of this engine is to completely reject bloat. Our goal is to develop a highly robust template engine with the _essentials_ needed for powerful template-driven applications. In other words, this engine is lightweight by definition, It is our commitment to keep it small and tidy. Our goal is to avoid the feature creep that has plagued other long-standing options. 
+Note that one of the core principles of this engine is to completely reject bloat. Our goal is to develop a highly robust template engine with the _essentials_ needed for powerful template-driven applications. In other words, this engine is lightweight by definition. It is our commitment to keep it small and tidy. Our goal is to avoid the feature creep that has plagued other long-standing options. 
 
 # Long-Term Goals
 
