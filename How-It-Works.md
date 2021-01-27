@@ -12,6 +12,8 @@ The backbone of this template engine is its built-in compiler. All templates are
 
 Most expressions can be compiled to relatively simple PHP syntax (loops and if/else statements, for example). Variables are converted to reference a special scope provided by the template engine. Other constructs, such as blocks/yields or listeners, are converted to more complex syntax that generates the hooks and necessary template structures to execute functions and sections selectively. 
 
+The engine provides a special interface and a $bindings array to contain all variables and expression values. The compiler writes syntax that is specifically designed for execution within the local scope of the template's render() function. As such, data is safely encapsulated and the templates cannot access prohibited variables from outside of the template engine's protected scope. 
+
 ### Writing the compiler 
 
 The compiler uses recursive regular expression callbacks. Regular expressions are extremely powerful pattern matchers that can replace very complex strings and with specific patterns. In our case, these patterns correspond to specific template tags, which are replaced with their PHP equivalents on-the-fly. 
