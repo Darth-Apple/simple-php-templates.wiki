@@ -76,8 +76,10 @@ PARENT_LAYOUT_PAGE.HTML
 INNER_PAGE_CONTENT.HTML
 [@extend:parent_layout_page]
 
+[@block:body]
 <div> Page content goes inside of BODY </div><br />
 Will be substituted on-the-fly by the template engine! 
+[/block]
 
 PHP: 
 // Notice how we are rendering the *child* template. The child template will automatically load the parent template as needed! 
