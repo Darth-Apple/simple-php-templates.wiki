@@ -137,7 +137,7 @@ When the [@listen:name] tag is encountered in the template, it unpacks the list 
 
 Events are particularly useful for menu links, header items, sidebar blocks, other other sections of the page where multiple items need to be added dynamically. These allow template content to be added or removed by your PHP application without modifying templates directly. 
 
-**Tip:** if you want to store your event HTML in templates of your own, you may create HTML templates that correspond to the output that you wish your event to return. You can use the $templates->parse() function to directly parse this template without echoing/sending to the browser. Simply return the output of $templates->parse() at the end of your event to send it back to the template engine. 
+**Tip:** if you want to store your event HTML in templates of your own, you may create HTML templates that correspond to the output that you wish your event to return. You can use the $templates->parse() function to directly parse this template without echoing/sending to the browser. 
 
  
 
