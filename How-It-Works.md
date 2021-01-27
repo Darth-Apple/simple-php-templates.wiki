@@ -14,11 +14,11 @@ Compiled templates are then cached. On the next page load, they will be retrieve
 
 ### Writing the compiler 
 
-The compiler uses recursive regular expression callbacks. Regular expressions are extremely powerful pattern matchers that can match and replace very complex strings and replace them with specific patterns. In our case, these patterns correspond to specific template tags, which are replaced with their PHP equivalents on-the-fly. 
+The compiler uses recursive regular expression callbacks. Regular expressions are extremely powerful pattern matchers that can replace very complex strings and with specific patterns. In our case, these patterns correspond to specific template tags, which are replaced with their PHP equivalents on-the-fly. 
 
-Regular expressions are normally unsuitable for parsing XML-style syntax trees. This is because a pure "regular language" lacks the features required to parse complex, nested open/close blocks. However, this was made possible within PHP due to its powerful, native PCRE regex engine. This engine includes recursive callbacks and negative lookaheads, which were special features that were necessary to parse complex, nested syntax trees properly. (Other languages, such as Python, lack some of these features, which would have made our implementation much more challenging). 
+Regular expressions are normally unsuitable for parsing XML-style syntax trees. This is because a pure "regular language" lacks the features required to parse complex, nested open/close blocks. However, this was made possible within PHP due to its powerful, native PCRE regex engine. PCRE includes recursive callbacks and negative lookaheads, which were special features that were necessary to parse complex, nested syntax trees properly. (Other languages, such as Python, lack some of these features, which would have made our implementation much more challenging). 
 
-Recursive regex callbacks allowed this engine to greatly reduce its footprint and size, resulting in significant savings as opposed to an alternative tokenizer-based approach. Despite its many benefits, regex does have some disadvantages, most notably the lack of verbose output for severely malformed template tags.   
+Recursive regex callbacks allowed this engine to greatly reduce its footprint and size, resulting in significant savings as opposed to an alternative tokenizer-based approach. Despite its benefits, regex does have some disadvantages, most notably the lack of verbose output for severely malformed template tags.   
 
 **Handling multiple tags use the same syntax**
 
@@ -69,7 +69,7 @@ Because the cache step occurs in the background and greatly reduces overhead, it
 
 Use **render()** if you are rendering the final page and are ready to send the output to the user. Use parse() if you are attempting to process intermediate templates before the final output of the page. 
 
-_Note that in most cases, parse() is unecessary_. You can use [@template:template_name] directly within any template to immediately load it and parse it at predefined locations of your choosing. Parsing templates may be useful for some instances, but these templates will generally need to be set into normal variables afterwards in order to be rendered. This functionality is largely replaced by [@template:name] and [@template:@pointer] tags. 
+_Note that in most cases, parse() is unnecessary_. You can use [@template:template_name] directly within any template to immediately load it and parse it at predefined locations of your choosing. Parsing templates may be useful for some instances, but these templates will generally need to be set into normal variables afterwards in order to be rendered. This functionality is largely replaced by [@template:name] and [@template:@pointer] tags. 
 
 **What is parse_raw()**
 
