@@ -85,7 +85,7 @@ Blocks were somewhat complex to implement due to the recursive nature of the ren
 
 These constructs are all compiled separately into vanilla PHP to allow fast evaluation. 
 
-When approaching blocks and extensions, the engine first looks for the [@extend:parent_name] tag within the child template. This tells the engine whether to parse other constructs. Additional overhead is generated in the child template for any extensions due to extra logic that must be implemented to denote block boundaries. This step is ommitted in non-inheriting templates to save space and processing time in the cached template. 
+When approaching blocks and extensions, the engine first looks for the [@extend:parent_name] tag within the child template. This is compiled to a special $this->render() statement with special parameters, which enables the engine to load the parent template on-the-fly. The engine must also enclose all _block boundaries_, which allow blocks to be selectively executed as needed by the parent template. Because of slight additional overhead, block boundaries are ONLY compiled if the template is an extended template. If this [@extend:name] tag is missing, all other block tags are ignored. 
 
 Block boundaries are somewhat more complex in their implementation, but are essentially special _if statements_ that enclose all template content. Any data that is NOT in a block is enclosed in a **__main__** if statement, and only executes if it is _not being called from a parent template._ Blocks, on the other hand, are enclosed in special if statements that only execute if the parent template passes a specific argument to match the block. 
 
@@ -93,11 +93,11 @@ Block boundaries are somewhat more complex in their implementation, but are esse
 
 The render function always calls the child template first. In other words, if you have a page called "memberlist" that extends "two-column-layout", you will call $templates->render("memberlist"), and the engine will automatically insert it into "two-column-layout"
 
-The render then loads the compiled PHP file, which begins with the compiled [@extend] tag. When this tag is encountered, the engine actually jumps into a recursive mode and calls the parent template that is denoted. The _child_ passes its own template name before passing execution off to the parent. This allows the parent function to "know" which template contains the corresponding blocks, and will look for this child template when filling its own [@yield] blocks. 
+The render then loads the compiled PHP file, which begins with the compiled [@extend] tag. When this tag is encountered, the engine jumps into a recursive mode and calls the parent template that is denoted. The _child_ passes its own template name before passing execution off to the parent. This allows the parent function to "know" which template contains the corresponding blocks, and will look for this child template when filling its own [@yield] blocks. 
 
 The parent template then renders as normal. It looks for [@yield:name] blocks to denote locations for block content. If a [@yield:block_name] block is found, it _jumps back to the child template_, calls the render() function again, and gives it a special _$tpl_block_ parameter that denotes _which block_ should be executed. 
 
-In other words, execution is returned back to the child template where it began, but this time, the render function was called with different parameters. The _child render_ returns _only the denoted block_, which is sent back to the parent template and echoed into the output stream. The render then continues as normal in the parent template, and any subsequent @yield blocks are sent back to the child template to render other blocks. 
+In other words, execution is returned back to the child template where it began, but this time, the render function was called with different parameters. The _child render()_ returns _only the denoted block_, which is sent back to the parent template and echoed into the output stream. The render then continues as normal in the parent template, and any subsequent @yield blocks are sent back to the child template to render other blocks. 
 
 * Any content that is NOT within a block in the CHILD template _will not be executed_. 
 * Some template engines allow for default/placeholder content in parent template blocks. This engine omits this functionality for simplicity. 
