@@ -54,11 +54,9 @@ This engine is intended for projects that would otherwise avoid using template e
 
 **Template Inheritance/Blocks**
 
-This engine has full support for basic blocks and template extensions/inheritance. 
-
 Blocks are extremely powerful containers that exist within child templates. These "containers" will be injected/inserted at predefined locations (called yields) within a _parent_ template, allowing the _child template_ to define most of the _data_ on a page. This decouples your pages from the parent template, which can contain high-level theme/structure data for your application/website. 
 
-These are particularly useful for situations when you need basic layout structures (such as the header, footer, and sidebar) to remain the same on every page. Blocks are a robust way of handling situations where the content/body itself changes on different sections/pages of your website. In such cases, you may put your basic _layout_ into your parent template, and put your body/dynamic content into your child templates. 
+These are particularly useful for situations when you need basic layout structures (such as the header, footer, and sidebar) to remain the same on every page. In such cases, you may put your basic _layout_ into your parent template, and put your body/dynamic content into your child templates. 
 
 You may now render any child template directly, and it will automatically extend the parent template and parse the result accordingly. 
 
@@ -86,7 +84,7 @@ $templates->render("inner_page_content");
 
 # (Inheritance) Alternative Solution-Driven Tools
 
-Blocks are complex and are not intended to be ideal for solving _every_ problem. Instead, they are designed for solving **specific** problems well. For simpler needs, this engine has several alternatives that may come in handy for various applications. 
+Blocks are extremely powerful, but also somewhat complex. This template engine offers several alternatives for handling simpler inheritance. These allow you to quickly and efficiently include elements from multiple templates into your final page render. 
 
 ## 1. **Template Backreferences**
 
