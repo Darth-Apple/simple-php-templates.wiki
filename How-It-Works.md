@@ -133,6 +133,10 @@ _Note that in most cases, parse() is unnecessary_. You can use [@template:templa
 
 If your template is _not stored within a file_, parse_raw() will allow the _contents_ of the template to be passed instead of its file name. This may be useful for certain cases where a template is preprocessed and modified, or for situations when it is generated entirely on-the-fly. Note that parse_raw() does not cache results, so the compilation step will have to be performed on each render. 
 
+**Handling output buffering**
+
+Ordinarily, results are echoed directly to the browser as the templates are parsed. There are situations where we might need to echo the results at nonstandard locations or at a different time. In such instances, the parse() function can call the render using "silent mode", which creates a PHP output buffer using ob_start() and ob_get_clean() functions. This fetches all echoed statements and flushes them to a variable rather than outputting to the browser. 
+
 ## How does the inheritance/block system work? 
 
 Blocks were somewhat complex to implement due to the recursive nature of the render() function. Internally, the compiler must look for three constructs: 
@@ -199,6 +203,10 @@ Events are particularly useful for menu links, header items, sidebar blocks, oth
 
 **Tip:** if you want to store your event HTML in templates of your own, you may create HTML templates that correspond to the output that you wish your event to return. You can use the $templates->parse() function to directly parse this template without echoing/sending to the browser. 
 
+## About
+
+* License: LGPL, version 3
+* Version: Beta (Version 2) 
  
 
 
