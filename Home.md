@@ -52,24 +52,41 @@ For larger projects (or those using Composer to manage dependencies), larger tem
 
 This engine is intended for projects that would otherwise avoid using template engines due to footprint or size requirements. Because this engine fits entirely within a single file in under 10KB, it is very easy to install and to include. It contains all of the features necessary for simple projects and is capable of adding useful functionality to your HTML templates. 
 
-**Why are blocks not implemented?**
+**Template Inheritance/Blocks**
 
-Template inheritance is done differently by this template engine. There were many reasons for this decision, but most notably: 
+This engine has full support for basic blocks and template extensions/inheritance. 
 
-1. Complex block structures don't offer good encapsulation of templates by functionality
-2. Blocks are complex to implement and would not fit concisely within footprint requirements without concessions. 
+Blocks are extremely powerful containers that exist within child templates. These "containers" will be injected/inserted at predefined locations (called yields) within a _parent_ template, allowing the _child template_ to define most of the _data_ on a page. This decouples your pages from the parent template, which can contain high-level theme/structure data for your application/website. 
 
-Blocks are typically used for managing complex template inheritance structures. Most often, this is done by implementing a _parent_ template with a basic header/sidebar/footer page structure, and additionally a number of _child templates_ that extend this basic layout. The child templates will flesh out the _content_ (or body) within the parent template.  
+These are particularly useful for situations when you need basic layout structures (such as the header, footer, and sidebar) to remain the same on every page. Blocks are a robust way of handling situations where the content/body itself changes on different sections/pages of your website. In such cases, you may put your basic _layout_ into your parent template, and put your body/dynamic content into your child templates. 
 
-Blocks are, in fact, a great way of solving this problem. It allows the parent template to contain a single variable that serves as a _placeholder_ for body content to be stored in any number of child templates. Where blocks get complex is when multiple blocks (or placeholders) are used in the parent template. 
+You may now render any child template directly, and it will automatically extend the parent template and parse the result accordingly. 
 
-Take an example where both the sidebar and the content/body are substituted. You now have different sidebars in any number of child templates, and it is no longer clear which templates need to be modified in order to change the sidebar on a website. Additionally, the child templates do not discose the actual _page structure_ (other than the names/titles of the blocks they contain). If you add content that exists _outside_ of a named block, it is either not rendered, or rendered in a nonstandard way. 
+* You can define as many blocks as you'd desire. Add accompanying [@yield] tags to denote where these blocks should be injected into the parent template. This engine will do all substitutions on-the-fly! 
 
-Blocks also encourage strange syntax for blocks without defaults. You must declare an _empty block_ with both opening and closing tags, and default content on a parent template can be overwritten in any number of child templates. If many child templates are used to denote many pages, it can quickly become difficult to ascertain which templates modify which blocks, and what their affects are on the layout. 
 
-As a result, blocks can quickly become a messy solution to a simple problem, particularly when multiple blocks are used in a single parent layout. A future version will likely implement blocks in a more concise way, but for now, the focus is to design a robust template engine using the existing tools.  
+EXAMPLE: 
 
-# Solution-Driven Tools in Place of Blocks
+```php
+PARENT_LAYOUT_PAGE.HTML
+[@template:header]
+[@yield:body]
+[@template:footer]
+
+INNER_PAGE_CONTENT.HTML
+[@extend:parent_layout_page]
+
+<div> Page content goes inside of BODY </div><br />
+Will be substituted on-the-fly by the template engine! 
+
+PHP: 
+// Notice how we are rendering the *child* template. The child template will automatically load the parent template as needed! 
+$templates->render("inner_page_content"); 
+```
+
+# (Inheritance) Alternative Solution-Driven Tools
+
+Blocks are complex and are not intended to be ideal for solving _every_ problem. Instead, they are designed for solving **specific** problems well. For simpler needs, this engine has several alternatives that may come in handy for various applications. 
 
 ## 1. **Template Backreferences**
 
