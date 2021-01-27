@@ -12,20 +12,6 @@ The backbone of this template engine is its built-in compiler. All templates are
 
 Most expressions can be compiled to relatively simple PHP syntax (loops and if/else statements, for example). Variables are converted to reference a special scope provided by the template engine. Other constructs, such as blocks/yields or listeners, are converted to more complex syntax that generates the hooks and necessary template structures to execute functions and sections selectively. 
 
-The basic process is as follows: 
-
-1. Check if an up-to-date compiled PHP version has already been generated
-* If so, execute the cached file and return contents to browser or caller (if template is being rendered inside another template)
-2. If the template is not compiled, we pass it to the built-in compiler and generate the executable template. 
-* Converts all expressions, if/else blocks, and other executable syntax to native PHP syntax. 
-* Converts all variables and language strings to reference the local scope/interface provided by the template engine.  
-* Convert template includes ([@template:template_name]) to PHP $this->render() statements to parse nested templates in-place. 
-* Create template structure (or "backbone") used for blocks and yields (for template inheritance/extended templates). 
-* Search for all local bindings. Encapsulate these in warning suppression methods (gracefully handle unset template variables)
-* Remove whitespace and comments. 
-* Hooks listeners to the call_events() method provided by the template engine interface. 
-3. The compiled output will then be executed and rendered to the calling function or to the browser. The cache is saved for future use. 
-
 ### Writing the compiler 
 
 The compiler uses recursive regular expression callbacks. Regular expressions are extremely powerful pattern matchers that can replace very complex strings and with specific patterns. In our case, these patterns correspond to specific template tags, which are replaced with their PHP equivalents on-the-fly. 
