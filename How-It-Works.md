@@ -14,17 +14,17 @@ Most expressions can be compiled to relatively simple PHP syntax (loops and if/e
 
 The basic process is as follows: 
 
-* Check if an up-to-date compiled PHP version has already been generated
-> If so, execute the cached file and return contents to browser or caller (if template is being rendered inside another template)
-* If the template is not compiled, we pass it to the built-in compiler and generate the executable template. 
-> Converts all expressions, if/else blocks, and other executable syntax to native PHP syntax. 
-> Converts all variables to reference the scope/interface provided by the executing template engine. 
-> Convert template includes ([@template:template_name]) to render() statements to parse nested templates in-place. 
-> Create template structure (or "backbone") used for blocks and yields (for template inheritance/extended templates). 
-> Performs automatic escaping and warning suppression for variables within templates. 
-> Hooks listeners to the call_events() method provided by the template engine interface. 
-* Executes the executable, compiled output. Return the result to the browser (or calling template/function). 
-> The compiled result is saved for future use. 
+1. Check if an up-to-date compiled PHP version has already been generated
+* If so, execute the cached file and return contents to browser or caller (if template is being rendered inside another template)
+2. If the template is not compiled, we pass it to the built-in compiler and generate the executable template. 
+* Converts all expressions, if/else blocks, and other executable syntax to native PHP syntax. 
+* Converts all variables to reference the scope/interface provided by the executing template engine. 
+* Convert template includes ([@template:template_name]) to render() statements to parse nested templates in-place. 
+* Create template structure (or "backbone") used for blocks and yields (for template inheritance/extended templates). 
+* Performs automatic escaping and warning suppression for variables within templates. 
+* Hooks listeners to the call_events() method provided by the template engine interface. 
+3. The engine then executes the compiled output and returns the result to the browser (or calling template/function). 
+* The compiled result is saved for future use. 
 
 The first page load will be slower than subsequent loads. Once the templates have been cached, rendering takes place at near-native speeds! 
 
