@@ -36,6 +36,7 @@ This engine is in beta status. As such, syntax may adjust or change slightly bet
 * Switch statements (complex compiler code required, requires larger footprint. Use if/elseif/else blocks instead) 
 * While loops (would require complex logic evaluation within templates in order to set variables/break out of the while loop. Use "for" loops instead.)
 * Constants (Set variables in PHP instead) 
+* Default (placeholder) values for blocks (Requires complex compiler syntax and significantly increases footprint) 
 
 Although these features are available in some other template engines, they have fundamentally equivalent replacements that are already available in this template engine. Our goal is to keep this engine as lightweight and tidy as possible, so these features will be omitted in the mainline branch for now. A future version may add some of these features at a later date. 
 
