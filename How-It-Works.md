@@ -76,22 +76,22 @@ Outside if <br />
 <?php endif; ?>
 ```
 
-**Suppressing warnings on unset variables**
+**Converting Standard Variables**
 
-This engine features a setting for hiding most PHP notices or warnings on unset variables. It is recommended to leave this enabled on production systems. However, disabling this setting may be useful in development environments. 
+Variables are converted internally to simple PHP echo statements. These statements must reference $this->bindings (an in-scope variable containing the key=> value pairs for all set template vars). 
 
 When error suppression is off, variables are parsed as follows: 
 ```php
 <?php echo htmlspecialchars($this->bindings['variable_name']); ?>
 ```
 
-This would generate a PHP notice if the binding is unset. When warning suppression is _enabled_, this statement is converted to: 
+This is a very simple conversion that allows substitutions at near-native speed. However, this line would generate a PHP notice if the binding is unset. When warning suppression is _enabled_, this statement is instead converted to: 
 
 ```php
 <?php echo htmlspecialchars($this->get_var('variable', 'bindings')); ?>
 ```
 
-$this->get_var checks if the variable exists before returning it. This prevents unwanted PHP notices on unset variables. This functionality is enabled by default unless it is specifically disabled. 
+$this->get_var checks if the variable exists before returning it. This prevents unwanted PHP notices on unset variables. 
 
 ## Template Cache
 
