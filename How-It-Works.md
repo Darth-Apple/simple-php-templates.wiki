@@ -127,7 +127,7 @@ function add_menu_link($link, $text) {
 }
 ```
 
-Events are kept within a special $events variable in the template object. Each listener has a top-level key in the events array. 
+Events are kept within a special $events variable in the template object. Each listener has a top-level key in the events array, which in-turn has a list of all events that correspond to this listener.  
 
 $events['menu_links'] = array(event1, event2, ...); 
 
@@ -135,7 +135,9 @@ This array contains the names of all functions/events that have been added to th
 
 When the [@listen:name] tag is encountered in the template, it unpacks the list of events that correspond to this listener, and executes the function denoted by each event. Any output that is **returned** within the event function is sent back to the template engine and inserted into the template. 
 
+Events are particularly useful for menu links, header items, sidebar blocks, other other sections of the page where multiple items need to be added dynamically. These allow template content to be added or removed by your PHP application without modifying templates directly. 
 
+**Tip:** if you want to store your event HTML in templates of your own, you may create HTML templates that correspond to the output that you wish your event to return. You can use the $templates->parse() function to directly parse this template without echoing/sending to the browser. Simply return the output of $templates->parse() at the end of your event to send it back to the template engine. 
 
  
 
