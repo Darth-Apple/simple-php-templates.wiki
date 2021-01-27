@@ -2,11 +2,17 @@
 
 This engine provides one of the smallest template frameworks ever made! 
 
-This was possible partially because PHP is a Template engine internally (albeit with non-trivial syntax). The low-level features of PHP allow for simple intermingling between HTML and PHP already. PHP additionally provides shorthand alternatives for **if** and **foreach** loops, along with a few other constructs. This engine builds on top of existing features in the PHP language and adds additional functionality, allowing a compact, lightweight, and powerful engine in a small footprint. 
+This was possible partially because PHP is a Template engine internally (albeit with non-trivial syntax). The low-level features of PHP allow for simple intermingling between HTML and PHP already. PHP additionally provides shorthand alternatives for **if** and **foreach** loops, among rich expressions and other constructs. This engine builds on top of these existing features and adds additional functionality, allowing a compact, lightweight, and powerful engine in a small footprint. 
 
 This results in fast, lightweight, and simple templates. Currently, the entire footprint is under 10KB. 
 
-## How the compiler works: 
+## How it works: 
+
+This engine compiles all templates to vanilla PHP to take advantage of the robust expression features that already exist within the PHP language. Constructs such as IF/else statements and foreach loops translate to relatively simple PHP syntax. Other features (such as events or blocks/yields) take advantage of special functions that exist within the template engine to provide additional functionality. 
+
+Compiled templates are then cached. On the next page load, they will be retrieved from the cache rather than being recompiled, enabling near-native performance with very little overhead. 
+
+### Writing the compiler 
 
 The compiler uses recursive regular expression callbacks. Regular expressions are extremely powerful pattern matchers that can match and replace very complex strings. These patterns correspond to specific template tags, which are replaced with their PHP equivalents on-the-fly. 
 
