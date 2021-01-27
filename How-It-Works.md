@@ -35,6 +35,47 @@ This engine re-uses basic syntax in order for easy readability and use. As such,
 
 On the surface, all of these use the same syntax. The compiler can parse these separately by parsing the _most specific_ tags first. Special @yield, @block, @lang, @extend, and @else tags are parsed _before_ more generic array variables and similar tags. This interal order-of-operations ensures that the syntax does not clash at the compiler level. 
 
+**Handling Loops**
+
+Loops are converted to relatively simple, fast native PHP syntax. The compiler first matches a loop block that has proper opening and closing tags, and uses preg_replace_callback() functions to replace the loop's contents with its internal, compiled PHP. 
+
+Within the callback, two critical arguments are present. Let's examine the loop's signature: 
+
+[@loop: array as value]
+    content... [@value:somekey]
+[/loop]
+
+The outer preg_replace_callback() matches the _entire_ loop. The inner function is responsible for replacing [@value:key] variables _inside_ of the loop. These must be converted separately from other variables in the template. This is because normal template variables reference $this->bindings directly. Loops "unroll" the array directly into local variables, resulting in different syntax directly within the loops. 
+
+The entire loop will compile to: 
+
+```php
+<?php foreach($this->get_var('array', 'bindings') as $value): ?>
+   content... <?php echo htmlspecialchars($value['somekey']); ?>
+<?php endforeach; ?>
+```
+
+Nested loops are supported, and will be matched appropriately by the callback functions. 
+
+**Conditionals (If/Else statements)**
+
+Conditional statements are parsed similarly to loops. A preg_replace_callback() is used to match an individual if, elseif/elif, or else block (starting at the opening control statement, and ending at either the [/if] tag or the next control statement). This block is then passed to an internal callback function. 
+
+The compiler separates the control statement ("if", "elif", "elseif", "else") and converts them to corresponding PHP-compatible keywords. The expression itself ($value=="steve") is then separated and passed to an internal format_expressions() function that replaces PHP variables with references to $this->bindings. 
+
+Once the expression is formatted, the final if statement is assembled. The result of a basic if statement will compile to: 
+
+```php
+Outside if <br />
+<?php if ($this->get_var('name', 'bindings') == "steve"): ?>
+    Inside IF block <br />
+<?php if ($this->get_var('name', 'bindings') == "cassie"): ?>
+    Inside ELSEIF block. 
+<?php else: ?>
+    Inside ELSE block. 
+<?php endif; ?>
+```
+
 **Suppressing warnings on unset variables**
 
 This engine features a setting for hiding most PHP notices or warnings on unset variables. It is recommended to leave this enabled on production systems. However, disabling this setting may be useful in development environments. 
