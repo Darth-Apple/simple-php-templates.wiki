@@ -4,10 +4,12 @@ Welcome to the simple-php-templates wiki!
 
 * Provide dirt-simple PHP templates that are both powerful and lightweight
 * Support basic constructs such as if/else blocks, loops, language variables, events, and template includes
-* Stay within a 10KB footprint
-* Gracefully handle unset variables and basic errors
-* Perform auto-escaping for built-in XSS protection
-* Perform at native PHP-speeds
+* Includes full template inheritance support
+* Includes listeners/events (special hooks that execute functions at predefined locations)
+* Fits within a 10KB footprint
+* Gracefully handles unset variables and basic errors
+* Performs auto-escaping for built-in XSS protection
+* Performs at native PHP-speeds (via built-in compiler) 
 
 This engine is ideal for small, simple, or quick projects. It is designed to be flexible, powerful, and easy-to-use. Despite its very small footprint, it has been created specifically to have all of the features necessary to quickly get a project off the ground. 
 
