@@ -12,14 +12,14 @@ The backbone of this template engine is its built-in compiler. All templates are
 
 Most expressions can be compiled to relatively simple PHP syntax (loops and if/else statements, for example). Variables are converted to reference a special scope provided by the template engine. Other constructs, such as blocks/yields or listeners, are converted to more complex syntax that generates the hooks and necessary template structures to execute functions and sections selectively. 
 
-## Handling Scope of Compiled Templates
+### Handling Scope of Compiled Templates
 
 This engine is contained entirely within the template_engine class. Except in cases where parse_raw() is called, the method of execution is a standard require("template_cache_file.php") line, which executes the entire template from start to finish within the scope of the template engine's render() function. Output buffering is implemented to handle cases where the output (to browser) needs to be delayed. Otherwise, simple "echo" statements are implemented to output contents of variables and other constructs. 
 
 Because the cached file is executed inside the template engine, variables need to be implemented in a scope that is accessible to the template_engine::render() function. This is done with two variables: 
 
-$this->bindings
-$this->events
+* $this->bindings
+* $this->events
 
 These two variables contain all variables and events that are set during the standard template preparation process (by your application's PHP). These variables are specifically within the scope of the cached template files. The compiler's job is to design syntax that is specifically optimized to run quickly within the render() function, and will convert all variables to reference $this->bindings during compilation. As such, data is safely encapsulated and the templates cannot access prohibited variables from outside of the template engine's protected scope. 
 
