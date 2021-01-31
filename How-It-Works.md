@@ -248,7 +248,7 @@ An example template is shown below, using several of the constructs present in b
 [@template:footer]
 ```
 
-The above HTML template compiles to raw, fast, inline PHP: 
+**The above HTML template compiles to raw, fast, inline PHP:**
 
 ```php
 <?php echo $this->render("header", true); ?>
@@ -280,7 +280,7 @@ The above HTML template compiles to raw, fast, inline PHP:
 <?php echo $this->render("footer", true); ?>
 ```
 
-As can be seen above, the difficult work of abstracting this functionality has been hidden entirely behind the compiler. The HTML templates remain simple, easy to read, and simple to write. 
+As can be seen above, the difficult work of abstracting this functionality has been hidden entirely behind the compiler. Special care has been taken to use _inline_ structures as much as possible, reducing overhead from function calls to a bare minimum. This keyboard splatter is entirely managed internally, leaving very simple, easy to read syntax for the base HTML templates for the developer. 
 
 ## About
 
