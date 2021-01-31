@@ -214,6 +214,74 @@ Events are particularly useful for menu links, header items, sidebar blocks, oth
 
 **Tip:** if you want to store your event HTML in templates of your own, you may create HTML templates that correspond to the output that you wish your event to return. You can use the $templates->parse() function to directly parse this template without echoing/sending to the browser. 
 
+## Putting it together: 
+
+An example template is shown below, using several of the constructs present in basic templates. The compiler will use regular expression callbacks to internally replace each construct with its PHP equivalents. 
+
+```html
+[@template:header]
+<h3>[@title]</h3>
+[@template:sidebar]
+<div class='content-2col'>
+    [@if: $displayposts == true]
+        [@loop: nodes as node]
+                <div class='feed-box'>
+                <div class='feed-header titlearea'>
+                        <a href='?action=view&id=[@node:nodeID]' class='titlelink'>[@node:title] </a>
+                        <div class='author-date-area'>
+                        Posted on <href='#' class='authorlink'>[@node:date]</a> by 
+                        <a href='#' class='authorlink'>[@node:username]</a>
+                </div>
+                </div>
+                <div class='feed-box-content'>
+                        [$node:preview]
+                </div>
+                </div>
+        [/loop]
+    [@else]     
+        <div> Sorry, but viewing posts is disabled. Please try again later. </div>
+    [/if]
+    
+    [@listen:below_posts]
+    [$articles_pagination]
+</div>
+[@template:footer]
+```
+
+The above HTML template compiles to raw, fast, inline PHP: 
+
+```php
+<?php echo $this->render("header", true); ?>
+<h3><?php echo htmlspecialchars($this->get_var('title','bindings')); ?></h3>
+<?php echo $this->render("sidebar", true); ?>
+<div class='content-2col'>
+    <?php if ($this->bindings["displayposts"] == true): ?>
+        <?php foreach($this->get_var('nodes','bindings') as $node): ?> 
+                <div class='feed-box'>
+                <div class='feed-header titlearea'>
+                        <a href='?action=view&id=<?php echo htmlspecialchars($node['nodeID']); ?>' class='titlelink'><?php echo htmlspecialchars($node['title']); ?> </a>
+                        <div class='author-date-area'>
+                        Posted on <href='#' class='authorlink'><?php echo htmlspecialchars($node['date']); ?></a> by 
+                        <a href='#' class='authorlink'><?php echo htmlspecialchars($node['username']); ?></a>
+                </div>
+                </div>
+                <div class='feed-box-content'>
+                        <?php echo $node['preview']; ?>
+                </div>
+                </div>
+         <?php endforeach; ?>
+    <?php else: ?> 
+        <div> Sorry, but viewing posts is disabled. Please try again later. </div>
+    <?php endif; ?>
+   
+    <?php $this->call_events("below_posts"); ?>
+    <?php echo $this->get_var('articles_pagination','bindings'); ?>
+</div>
+<?php echo $this->render("footer", true); ?>
+```
+
+As can be seen above, the difficult work of abstracting this functionality has been hidden entirely behind the compiler. The HTML templates remain simple, easy to read, and simple to write. 
+
 ## About
 
 * License: LGPL, version 3
